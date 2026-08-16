@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strings"
 
 	"img-meta/internal/meta"
 	"img-meta/internal/rename"
@@ -88,7 +89,7 @@ func imageFiles(dir string) ([]string, error) {
 		if e.IsDir() {
 			continue
 		}
-		ext := filepath.Ext(e.Name())
+		ext := strings.ToLower(filepath.Ext(e.Name()))
 		if ext == ".png" || ext == ".jpg" || ext == ".jpeg" || ext == ".gif" {
 			out = append(out, filepath.Join(dir, e.Name()))
 		}
